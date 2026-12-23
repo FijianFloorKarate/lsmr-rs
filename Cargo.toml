@@ -1,0 +1,44 @@
+[package]
+name = "lsmr-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Preston Cook"]
+description = "Rust port of scipy.sparse.linalg.lsmr: iterative solver for sparse least-squares problems (Fong & Saunders 2010) with optional Python bindings"
+license = "BSD-3-Clause"
+repository = "https://github.com/FijianFloorKarate/lsmr-rs"
+documentation = "https://docs.rs/lsmr-rs"
+readme = "README.md"
+keywords = ["lsmr", "sparse", "least-squares", "linear-algebra", "scipy"]
+categories = ["algorithms", "mathematics", "science"]
+exclude = [
+    "/target",
+    "/.venv",
+    "/.pytest_cache",
+    "/__pycache__",
+    "/python/__pycache__",
+    "/tests/__pycache__",
+    "/benchmarks/__pycache__",
+]
+
+[lib]
+name = "lsmr_rs"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["parallel"]
+parallel = ["dep:rayon"]
+python = ["dep:pyo3", "dep:numpy"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[dependencies]
+rayon = { version = "1.10", optional = true }
+pyo3 = { version = "0.30", optional = true }
+numpy = { version = "0.30", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
