@@ -1,0 +1,34 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "lsmr-rs"
+version = "0.1.0"
+description = "Rust port of scipy.sparse.linalg.lsmr: iterative solver for sparse least-squares problems (Fong & Saunders 2010)"
+readme = "README.md"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Preston Cook" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
+keywords = ["lsmr", "sparse", "least-squares", "linear-algebra", "scipy"]
+classifiers = [
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "scipy"]
+
+[project.urls]
+Repository = "https://github.com/FijianFloorKarate/lsmr-rs"
+
+[tool.maturin]
+features = ["python", "extension-module"]
+module-name = "lsmr_rs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
